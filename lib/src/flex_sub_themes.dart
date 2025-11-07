@@ -4238,8 +4238,9 @@ abstract final class FlexSubThemes {
       //
       border: (borderType ?? FlexInputBorderType.underline) ==
               FlexInputBorderType.underline
-          ? WidgetStateInputBorder.resolveWith((Set<WidgetState> states) {
+          ? MaterialStateUnderlineInputBorder.resolveWith((Set<WidgetState> states) {
               if (states.contains(WidgetState.disabled)) {
+
                 return UnderlineInputBorder(
                   borderRadius: effectiveUnderlineBorder,
                   borderSide: unfocusedHasBorder
@@ -4327,7 +4328,7 @@ abstract final class FlexSubThemes {
             })
           //
           // The outline version
-          : WidgetStateInputBorder.resolveWith((Set<WidgetState> states) {
+          : MaterialStateUnderlineInputBorder.resolveWith((Set<WidgetState> states) {
               if (states.contains(WidgetState.disabled)) {
                 return OutlineInputBorder(
                   borderRadius: effectiveOutlineBorder,
@@ -7371,7 +7372,6 @@ abstract final class FlexSubThemes {
       // package score penalty, when we use it to access this new feature.
       //
       // ignore: deprecated_member_use
-      year2023: useOldM3Design,
       trackHeight: trackHeight,
       activeTrackColor: baseColor,
       inactiveTrackColor: baseColor.withAlpha(kAlphaLowDisabled),
